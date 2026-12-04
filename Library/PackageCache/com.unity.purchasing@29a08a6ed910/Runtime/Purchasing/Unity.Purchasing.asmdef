@@ -1,0 +1,66 @@
+{
+  "name": "Unity.Purchasing",
+  "rootNamespace": "",
+  "references": [
+    "Unity.Services.Core",
+    "Unity.Services.Core.Environments",
+    "Unity.Services.Core.Internal",
+    "Unity.Purchasing.Security",
+    "Unity.Purchasing.SecurityStub",
+    "Unity.Purchasing.SecurityCore",
+    "Unity.Purchasing.Utilities",
+    "Unity.Purchasing.TransactionVerifier",
+    "Unity.Purchasing.PaymentProviderService",
+    "Unity.Purchasing.LiveContentAdapterService",
+    "Unity.Purchasing.WebshopService",
+    "Unity.Microsoft.GDK",
+    "Unity.Services.Authentication",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [
+    {
+      "name": "com.unity.microsoft.gdk",
+      "expression": "1.4.5",
+      "define": "IAP_GDK"
+    },
+    {
+      "name": "com.unity.modules.uielements",
+      "expression": "1.0.0",
+      "define": "IAP_UIELEMENTS"
+    },
+    {
+      "name": "com.unity.modules.uielementscontrols",
+      "expression": "1.0.0",
+      "define": "IAP_UIELEMENTS_CONTROLS"
+    },
+    {
+      "name": "Unity",
+      "expression": "7000.0.0a23",
+      "define": "IAP_UIELEMENTS_CONTROLS_SPLIT"
+    },
+    {
+      "name": "com.unity.ugui",
+      "expression": "2.0.0",
+      "define": "IAP_UGUI_TMP"
+    },
+    {
+      "name": "com.unity.services.authentication",
+      "expression": "3.0.0",
+      "define": "IAP_UNITY_AUTH_ENABLED"
+    },
+    {
+      "name": "com.unity.inputsystem",
+      "expression": "1.1.1",
+      "define": "IAP_INPUT_SYSTEM"
+    }
+  ],
+  "noEngineReferences": false
+}

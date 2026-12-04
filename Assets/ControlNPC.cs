@@ -7,14 +7,24 @@ public class ControlNPC : MonoBehaviour
     bool isWandering = true;
     bool isFollowingWayPoints = false;
     float timer;
+    float patrolTimer;
     GameObject wanderingTarget;
     public GameObject target;
     public GameObject WP1, WP2, WP3, WP4;
     int WPCount;
     GameObject[] WayPoints;
-
+    Animator anim;
+    AnimatorStateInfo info;
+    int nbWPReached = 0;
+    Vector3 startingPosition;
     void Start()
     {
+        startingPosition= gameObject.transform.position;
+        patrolTimer = 0.0f;
+        anim =GetComponent<Animator>();
+        target = new GameObject();
+        isWandering = false;
+        isFollowingWayPoints = false;
         WP1 = GameObject.Find("wp1");
         WP2 = GameObject.Find("wp1 (1)");
         WP3 = GameObject.Find("wp1 (2)");
@@ -42,9 +52,10 @@ public class ControlNPC : MonoBehaviour
 
     void Update()
     {
+        info = anim.GetCurrentAnimatorStateInfo(0);
         if (target != null && GetComponent<NavMeshAgent>().enabled)
         {
-            GetComponent<NavMeshAgent>().SetDestination(target.transform.position);
+           GetComponent<NavMeshAgent>().SetDestination(target.transform.position);
         }
 
         if (isWandering)
@@ -53,11 +64,11 @@ public class ControlNPC : MonoBehaviour
             if (timer > 4)
             {
                 timer = 0;
-                wander();
+                //wander();
             }
         }
 
-        if (isFollowingWayPoints && WayPoints.Length > 0 && WayPoints[WPCount] != null)
+        if ((info.IsName("patrol")) && WayPoints.Length > 0 && WayPoints[WPCount] != null)
         {
             target = WayPoints[WPCount];
             if (Vector3.Distance(transform.position, target.transform.position) < 1.0f)
@@ -65,8 +76,36 @@ public class ControlNPC : MonoBehaviour
                 moveToNextNPC();
             }
         }
-
-        checkAhead();
+        if(Vector3.Distance(transform.position, target.transform.position) < 1.0f)
+        {
+           
+            nbWPReached++;
+            if(nbWPReached >= 4)
+            {
+                anim.SetTrigger("startToGoBackToStart");
+                //nbWPReached = 0;
+            }
+        }
+        GetComponent<NavMeshAgent>().SetDestination(target.transform.position);
+        if(info.IsName("idle"))
+        {
+            patrolTimer+=Time.deltaTime;
+            if (patrolTimer > 5)
+            {
+                patrolTimer = 0;
+                anim.SetTrigger("startPatrol");
+            }
+        }
+        if(info.IsName("backToStart"))
+        {
+           GetComponent<UnityEngine.AI.NavMeshAgent>().SetDestination(startingPosition);
+            if(Vector3.Distance(transform.position, startingPosition) < 1.0f)
+            {
+                anim.SetTrigger("hasReachedStart");
+                //nbWPReached = 0;
+            }
+        }
+        //checkAhead();
     }
 
     void wander()
